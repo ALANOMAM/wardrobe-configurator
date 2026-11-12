@@ -17,15 +17,15 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
 
 ## 1-Create and fix the env file
 
-MYSQL_ROOT_PASSWORD=root
-MYSQL_DATABASE=mydb
-MYSQL_USER=user
-MYSQL_PASSWORD=password
+    MYSQL_ROOT_PASSWORD=root
+    MYSQL_DATABASE=mydb
+    MYSQL_USER=user
+    MYSQL_PASSWORD=password
 
-DB_HOST=mysql
-DB_USER=user
-DB_PASSWORD=password
-DB_NAME=mydb
+    DB_HOST=mysql
+    DB_USER=user
+    DB_PASSWORD=password
+    DB_NAME=mydb
 
 ## 2-Install the node modules fro frontend and backend folders
 
