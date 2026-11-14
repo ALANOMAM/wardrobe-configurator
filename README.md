@@ -44,7 +44,7 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
 ### `npm run refresh-db`
 
 The app runs in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open [http://localhost:5174](http://localhost:5174) to view it in your browser.
 
 This project uses [Prime React](https://primereact.org/) and basic css for styling.
 

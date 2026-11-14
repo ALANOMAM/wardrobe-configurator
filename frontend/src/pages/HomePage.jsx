@@ -29,9 +29,9 @@ function HomePage() {
   //
   useEffect(() => {
     if (isEditMode) {
-      // fetch(`http://backend:4000/wardrobes/${id}`)
-      // fetch(`http://localhost:4000/wardrobes/${id}`)
-      fetch(`${process.env.REACT_APP_BACKEND_URL}/wardrobes/${id}`)
+      fetch(`http://backend:4000/wardrobes/${id}`)
+        // fetch(`http://localhost:4000/wardrobes/${id}`)
+        //fetch(`${process.env.REACT_APP_BACKEND_URL}/wardrobes/${id}`)
         .then((res) => res.json())
         .then((data) => {
           setFormData(data);
@@ -44,9 +44,9 @@ function HomePage() {
 
   //
   useEffect(() => {
-    // fetch("http://backend:4000/manufacturers")
-    // fetch("http://localhost:4000/manufacturers")
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/manufacturers`)
+    fetch("http://backend:4000/manufacturers")
+      // fetch("http://localhost:4000/manufacturers")
+      //fetch(`${process.env.REACT_APP_BACKEND_URL}/manufacturers`)
       .then((res) => res.json())
       .then((data) => {
         console.log("manufacturers", data);
