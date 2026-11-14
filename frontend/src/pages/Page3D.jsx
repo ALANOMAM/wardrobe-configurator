@@ -10,6 +10,7 @@ import { Badge } from "primereact/badge";
 import WardrobeComponent from "../components/wardrobe/WardrobeComponent";
 
 function Page3D() {
+  const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
   //i fetch the id of the wardrobe i need from the url "/warrobes/:id/3d"
   // this line only fetches the dinamic part of the url
   const { id } = useParams();
@@ -21,17 +22,13 @@ function Page3D() {
   console.log("MANUFACTURERS", manufacturers);
 
   useEffect(() => {
-    // fetch(`http://backend:4000/wardrobes/${id}`)
-    // fetch(`http://localhost:4000/wardrobes/${id}`)
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/wardrobes/${id}`)
+    fetch(`${backendAppUrl}/wardrobes/${id}`)
       .then((res) => res.json())
       .then((data) => setWardrobe(data));
   }, [id]);
 
   useEffect(() => {
-    // fetch(`http://backend:4000/manufacturers`)
-    // fetch(`http://localhost:4000/manufacturers`)
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/manufacturers`)
+    fetch(`${backendAppUrl}/manufacturers`)
       .then((res) => res.json())
       .then((data) => setManufacturers(data));
   }, []);

@@ -23,7 +23,8 @@ import Origin from "../Origin";
 import { useFrame } from "@react-three/fiber";
 
 function WardrobeComponent({ wardrobeIdProp }) {
-  console.log("wardrobeIdProp", wardrobeIdProp);
+  const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
+  // console.log("wardrobeIdProp", wardrobeIdProp);
   const [visible, setVisible] = useState(false);
   const [panelTypeId, setPanelTypeId] = useState();
   const [widthValue, setWidthValue] = useState();
@@ -46,10 +47,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
 
   useEffect(() => {
     if (wardrobeIdProp) {
-      // fetch(`http://backend:4000/wardrobes/${wardrobeIdProp}/panels`)
-      fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${wardrobeIdProp}/panels`
-      )
+      fetch(`${backendAppUrl}/wardrobes/${wardrobeIdProp}/panels`)
         .then((res) => res.json())
         .then((data) => {
           console.log("Fetched wardrobe panels", data);
@@ -99,7 +97,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
 
   // //
   // useEffect(() => {
-  //   fetch("http://backend:4000/panel-types")
+  //   fetch(`${backendAppUrl}/panel-types`);
   //     .then((res) => res.json())
   //     .then((data) => {
   //       console.log("panel types ", data);
@@ -111,7 +109,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
 
   // //
   // useEffect(() => {
-  //   fetch("http://backend:4000/colors")
+  //   fetch(`${backendAppUrl}/colors`);
   //     .then((res) => res.json())
   //     .then((data) => {
   //       console.log("colors ", data);
@@ -123,7 +121,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
 
   // //
   // useEffect(() => {
-  //   fetch("http://backend:4000/manufacturers")
+  //   fetch(`${backendAppUrl}/manufacturers`);
   //     .then((res) => res.json())
   //     .then((data) => {
   //       console.log("manufacturers ", data);
@@ -177,15 +175,13 @@ function WardrobeComponent({ wardrobeIdProp }) {
 
       // Detect if this panel already exists
       const existingPanel = wardrobePanels.find(
-        (p) => p.panel_type_id === panelTypeId
+        (p) => p.panel_type_id === panelTypeId,
       );
       // If it exist the modal is in update mode, otherwise in create mode
       const method = existingPanel ? "PUT" : "POST";
       const url = existingPanel
-        ? // ? `http://backend:4000/wardrobes/${wardrobeIdProp}/panels/${existingPanel.id}`
-          // : `http://backend:4000/wardrobes/${wardrobeIdProp}/panels`;
-          `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${wardrobeIdProp}/panels/${existingPanel.id}`
-        : `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${wardrobeIdProp}/panels`;
+        ? `${backendAppUrl}/wardrobes/${wardrobeIdProp}/panels/${existingPanel.id}`
+        : `${backendAppUrl}/wardrobes/${wardrobeIdProp}/panels`;
 
       // Construct the data object to send to the backend
       const data = {
@@ -208,7 +204,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
         .then((response) => response.json())
         .then(() => {
           console.log(
-            `Successfully ${method === "POST" ? "created" : "updated"} panel`
+            `Successfully ${method === "POST" ? "created" : "updated"} panel`,
           );
           setVisible(false); // Close the modal after saving
           setSelectedPanel(null);
@@ -218,10 +214,7 @@ function WardrobeComponent({ wardrobeIdProp }) {
           setColorRGB(null);
 
           // Refresh the wardrobePanels to get updated panel data
-          return fetch(
-            // `http://backend:4000/wardrobes/${wardrobeIdProp}/panels`
-            `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${wardrobeIdProp}/panels`
-          );
+          return fetch(`${backendAppUrl}/wardrobes/${wardrobeIdProp}/panels`);
         })
         .then((res) => res.json())
         .then((data) => {

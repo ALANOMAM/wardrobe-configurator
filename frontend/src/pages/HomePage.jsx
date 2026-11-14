@@ -10,6 +10,8 @@ import { useParams } from "react-router-dom";
 import styles from "../styles/HomePage.module.css";
 
 function HomePage() {
+  const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
+
   const [formData, setFormData] = useState({
     production_code: "",
     technician_name: "",
@@ -26,12 +28,9 @@ function HomePage() {
   const isEditMode = Boolean(id); // If the ID exists it means i am in edit mode, so the form and data submission will adjust
   const navigate = useNavigate(); // Initialize navigate
 
-  //
   useEffect(() => {
     if (isEditMode) {
-      fetch(`http://backend:4000/wardrobes/${id}`)
-        // fetch(`http://localhost:4000/wardrobes/${id}`)
-        //fetch(`${process.env.REACT_APP_BACKEND_URL}/wardrobes/${id}`)
+      fetch(`${backendAppUrl}/wardrobes/${id}`)
         .then((res) => res.json())
         .then((data) => {
           setFormData(data);
@@ -40,13 +39,8 @@ function HomePage() {
     }
   }, [id]);
 
-  //
-
-  //
   useEffect(() => {
-    fetch("http://backend:4000/manufacturers")
-      // fetch("http://localhost:4000/manufacturers")
-      //fetch(`${process.env.REACT_APP_BACKEND_URL}/manufacturers`)
+    fetch(`${backendAppUrl}/manufacturers`)
       .then((res) => res.json())
       .then((data) => {
         console.log("manufacturers", data);
@@ -54,7 +48,6 @@ function HomePage() {
       })
       .catch((err) => console.error("Error:", err));
   }, []);
-  //
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -69,8 +62,8 @@ function HomePage() {
     e.preventDefault();
 
     const url = isEditMode
-      ? `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${id}`
-      : `${process.env.REACT_APP_BACKEND_URL}/wardrobes`;
+      ? `${backendAppUrl}/wardrobes/${id}`
+      : `${backendAppUrl}/wardrobes`;
 
     const method = isEditMode ? "PUT" : "POST";
 

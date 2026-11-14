@@ -6,13 +6,12 @@ import { Column } from "primereact/column";
 import { useNavigate } from "react-router-dom";
 
 function WardrobesPage() {
+  const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
   const navigate = useNavigate();
 
-  //
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    // fetch("http://backend:4000/wardrobes")
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/wardrobes`)
+    fetch(`${backendAppUrl}/wardrobes`)
       .then((res) => res.json())
       .then((data) => {
         console.log("wardrobes", data);
@@ -20,18 +19,13 @@ function WardrobesPage() {
       })
       .catch((err) => console.error("Error:", err));
   }, []);
-  //
 
-  //
   const [manufacturers, setManufacturers] = useState([]);
   useEffect(() => {
-    // fetch(`http://backend:4000/manufacturers`)
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/manufacturers`)
+    fetch(`${backendAppUrl}/manufacturers`)
       .then((res) => res.json())
       .then((data) => setManufacturers(data));
   }, []);
-
-  //
 
   const handleGoTo3d = (rowData) => {
     console.log("Navigating to 3D view for:", rowData);
@@ -45,19 +39,15 @@ function WardrobesPage() {
 
   const handleDelete = async (rowData) => {
     const confirmDelete = window.confirm(
-      `Are you sure you want to delete wardrobe "${rowData.production_code}"?`
+      `Are you sure you want to delete wardrobe "${rowData.production_code}"?`,
     );
 
     if (!confirmDelete) return;
 
     try {
-      const response = await fetch(
-        // `http://backend:4000/wardrobes/${rowData.id}`,
-        `${process.env.REACT_APP_BACKEND_URL}/wardrobes/${rowData.id}`,
-        {
-          method: "DELETE",
-        }
-      );
+      const response = await fetch(`${backendAppUrl}/wardrobes/${rowData.id}`, {
+        method: "DELETE",
+      });
 
       if (!response.ok) {
         throw new Error("Failed to delete wardrobe.");
@@ -114,7 +104,7 @@ function WardrobesPage() {
             header="Manufacturer"
             body={(rowData) => {
               const manufacturer = manufacturers.find(
-                (m) => m.id === rowData.manufacturer_id
+                (m) => m.id === rowData.manufacturer_id,
               );
               return manufacturer ? manufacturer.name : "Unknown";
             }}

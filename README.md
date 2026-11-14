@@ -15,7 +15,7 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
 
 # Setting up the project
 
-## 1-Create and fix the env file
+## 1-Copy and fix the env file
 
     MYSQL_ROOT_PASSWORD=root
     MYSQL_DATABASE=mydb
@@ -26,6 +26,10 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
     DB_USER=user
     DB_PASSWORD=password
     DB_NAME=mydb
+
+## 1-Copy and fix the frontend env file
+
+    VITE_BACKEND_URL=http://localhost:4000
 
 ## 2-Install the node modules fro frontend and backend folders
 

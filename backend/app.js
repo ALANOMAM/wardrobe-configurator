@@ -10,7 +10,8 @@ const app = express();
 
 // Logic that makes me switch between the two frontend origins START
 const whitelist = [
-  "http://localhost:3000", // Allow only frontend origin (IN DEV MODE)
+  // "http://localhost:3000", // Allow only frontend origin (IN DEV MODE)
+  "http://localhost:5174", // Allow only frontend origin (IN DEV MODE)
   "http://192.168.49.2:30080", // Allow only frontend origin (MINIKUBE FRONTEND NODE PORT)
 ];
 
