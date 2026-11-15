@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { InputText } from "primereact/inputtext";
 import { FloatLabel } from "primereact/floatlabel";
 import { InputTextarea } from "primereact/inputtextarea";
 import { InputMask } from "primereact/inputmask";
+import { Toast } from "primereact/toast";
 
 import { useNavigate } from "react-router-dom"; //Import useNavigate
 import { useParams } from "react-router-dom";
@@ -11,6 +12,8 @@ import styles from "../styles/HomePage.module.css";
 
 function HomePage() {
   const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
+
+  const toast = useRef(null);
 
   const [formData, setFormData] = useState({
     production_code: "",
@@ -81,7 +84,6 @@ function HomePage() {
         throw new Error(errorData.message || "Failed to save wardrobe.");
       }
 
-      alert(`Wardrobe ${isEditMode ? "updated" : "created"} successfully!`);
       setFormData({
         production_code: "",
         technician_name: "",
@@ -95,98 +97,106 @@ function HomePage() {
       navigate("/wardrobes");
     } catch (error) {
       console.error("Submission error:", error);
-      alert("Failed to save wardrobe.");
+      toast.current.show({
+        severity: "error",
+        summary: "Error",
+        detail: "Failed to save wardrobe.",
+        life: 3000,
+      });
     }
   };
 
   return (
-    <div className="flex flex-column justify-content-center align-items-center">
-      <h3 className={styles.heading}>Create a wardrobe</h3>
-      <form onSubmit={handleSubmit} className={styles.formContainer}>
-        <FloatLabel className="mt-4">
-          <InputText
-            id="production_code"
-            name="production_code"
-            value={formData.production_code}
+    <>
+      <Toast ref={toast} />
+      <div className="flex flex-column justify-content-center align-items-center">
+        <h3 className={styles.heading}>Create a wardrobe</h3>
+        <form onSubmit={handleSubmit} className={styles.formContainer}>
+          <FloatLabel className="mt-4">
+            <InputText
+              id="production_code"
+              name="production_code"
+              value={formData.production_code}
+              onChange={handleChange}
+            />
+            <label htmlFor="production_code">Production code</label>
+          </FloatLabel>
+
+          <FloatLabel className="mt-4">
+            <InputText
+              id="technician_name"
+              name="technician_name"
+              value={formData.technician_name}
+              onChange={handleChange}
+            />
+            <label htmlFor="technician_name">Technician name</label>
+          </FloatLabel>
+
+          <div>
+            {/* <label htmlFor="manufacturer_id">Manufacturer</label> */}
+            <select
+              id="manufacturer_id"
+              name="manufacturer_id"
+              value={formData.manufacturer_id}
+              onChange={handleChange}
+              className={styles.select}
+            >
+              <option value="">Select manufacturer</option>
+              {manufacturers.map((manu) => (
+                <option key={manu.id} value={manu.id}>
+                  {manu.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <FloatLabel className="mt-4">
+            <InputText
+              id="client_name"
+              name="client_name"
+              value={formData.client_name}
+              onChange={handleChange}
+            />
+            <label htmlFor="client_name">Client name</label>
+          </FloatLabel>
+
+          <FloatLabel className="mt-4">
+            <InputTextarea
+              id="client_address"
+              name="client_address"
+              value={formData.client_address}
+              onChange={handleChange}
+              rows={3}
+            />
+            <label htmlFor="client_address">Client address</label>
+          </FloatLabel>
+
+          <InputMask
+            id="client_phone"
+            name="client_phone"
+            mask="(999) 999-9999"
+            value={formData.client_phone}
             onChange={handleChange}
+            placeholder="Client phone number"
+            className="mt-4"
           />
-          <label htmlFor="production_code">Production code</label>
-        </FloatLabel>
 
-        <FloatLabel className="mt-4">
-          <InputText
-            id="technician_name"
-            name="technician_name"
-            value={formData.technician_name}
-            onChange={handleChange}
-          />
-          <label htmlFor="technician_name">Technician name</label>
-        </FloatLabel>
+          <FloatLabel className="mt-4">
+            <InputText
+              id="client_email"
+              name="client_email"
+              value={formData.client_email}
+              onChange={handleChange}
+            />
+            <label htmlFor="client_email">Client email</label>
+          </FloatLabel>
 
-        <div>
-          {/* <label htmlFor="manufacturer_id">Manufacturer</label> */}
-          <select
-            id="manufacturer_id"
-            name="manufacturer_id"
-            value={formData.manufacturer_id}
-            onChange={handleChange}
-            className={styles.select}
-          >
-            <option value="">Select manufacturer</option>
-            {manufacturers.map((manu) => (
-              <option key={manu.id} value={manu.id}>
-                {manu.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <FloatLabel className="mt-4">
-          <InputText
-            id="client_name"
-            name="client_name"
-            value={formData.client_name}
-            onChange={handleChange}
-          />
-          <label htmlFor="client_name">Client name</label>
-        </FloatLabel>
-
-        <FloatLabel className="mt-4">
-          <InputTextarea
-            id="client_address"
-            name="client_address"
-            value={formData.client_address}
-            onChange={handleChange}
-            rows={3}
-          />
-          <label htmlFor="client_address">Client address</label>
-        </FloatLabel>
-
-        <InputMask
-          id="client_phone"
-          name="client_phone"
-          mask="(999) 999-9999"
-          value={formData.client_phone}
-          onChange={handleChange}
-          placeholder="Client phone number"
-          className="mt-4"
-        />
-
-        <FloatLabel className="mt-4">
-          <InputText
-            id="client_email"
-            name="client_email"
-            value={formData.client_email}
-            onChange={handleChange}
-          />
-          <label htmlFor="client_email">Client email</label>
-        </FloatLabel>
-
-        <button type="submit" className="p-button p-component mt-3">
-          Submit
-        </button>
-      </form>
-    </div>
+          <button type="submit" className="p-button p-component mt-3">
+            Submit
+          </button>
+        </form>
+      </div>
+    </>
   );
 }
 

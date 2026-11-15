@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useRef } from "react";
+import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import { Toast } from "primereact/toast";
 import styles from "../styles/WardrobesPage.module.css";
 import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
@@ -8,6 +10,8 @@ import { useNavigate } from "react-router-dom";
 function WardrobesPage() {
   const backendAppUrl = import.meta.env.VITE_BACKEND_URL;
   const navigate = useNavigate();
+
+  const toast = useRef(null);
 
   const [products, setProducts] = useState([]);
   useEffect(() => {
@@ -37,13 +41,31 @@ function WardrobesPage() {
     navigate(`/wardrobes/${rowData.id}/edit`);
   };
 
+  const accept = (rowData) => {
+    handleDelete(rowData);
+  };
+
+  const reject = () => {
+    // toast.current.show({
+    //   severity: "info",
+    //   summary: "Cancelled",
+    //   detail: "Wardrobe deletion cancelled.",
+    //   life: 3000,
+    // });
+  };
+
+  const confirm = (rowData) => {
+    confirmDialog({
+      message: `Are you sure you want to delete wardrobe "${rowData.production_code}"?`,
+      header: "Delete Confirmation",
+      icon: "pi pi-info-circle",
+      acceptClassName: "p-button-danger",
+      accept: () => accept(rowData),
+      reject,
+    });
+  };
+
   const handleDelete = async (rowData) => {
-    const confirmDelete = window.confirm(
-      `Are you sure you want to delete wardrobe "${rowData.production_code}"?`,
-    );
-
-    if (!confirmDelete) return;
-
     try {
       const response = await fetch(`${backendAppUrl}/wardrobes/${rowData.id}`, {
         method: "DELETE",
@@ -53,13 +75,23 @@ function WardrobesPage() {
         throw new Error("Failed to delete wardrobe.");
       }
 
-      // Remove deleted wardrobe from UI
       setProducts((prev) => prev.filter((item) => item.id !== rowData.id));
 
-      alert("Wardrobe deleted successfully.");
+      toast.current.show({
+        severity: "success",
+        summary: "Deleted",
+        detail: `Wardrobe "${rowData.production_code}" deleted successfully.`,
+        life: 3000,
+      });
     } catch (error) {
       console.error("Deletion error:", error);
-      alert("Failed to delete wardrobe.");
+
+      toast.current.show({
+        severity: "error",
+        summary: "Error",
+        detail: "Failed to delete wardrobe.",
+        life: 3000,
+      });
     }
   };
 
@@ -78,18 +110,22 @@ function WardrobesPage() {
         >
           Edit
         </button>
-        <button
-          className="p-button p-button-sm p-button-danger"
-          onClick={() => handleDelete(rowData)}
-        >
-          Delete
-        </button>
+        <div className="card flex flex-wrap gap-2 justify-content-center">
+          <button
+            className="p-button p-button-sm p-button-danger"
+            onClick={() => confirm(rowData)}
+          >
+            Delete
+          </button>
+        </div>
       </div>
     );
   };
 
   return (
     <>
+      <Toast ref={toast} />
+      <ConfirmDialog />
       <div className="card">
         <h3 className={styles.heading}>Wardrobes</h3>
         <DataTable value={products} tableStyle={{ minWidth: "50rem" }}>
