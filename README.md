@@ -17,15 +17,22 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
 
 ## 1-Copy and fix the env file
 
+    # MYSQL CONTAINER CONFIGURATION (used by MySQL container)
     MYSQL_ROOT_PASSWORD=root
     MYSQL_DATABASE=mydb
     MYSQL_USER=user
     MYSQL_PASSWORD=password
 
+    # BACKEND DATABASE CONNECTION (used by Sequelize)
     DB_HOST=mysql
+    DB_PORT=3306
     DB_USER=user
     DB_PASSWORD=password
     DB_NAME=mydb
+
+    # BACKEND CONFIGURATION (used by Express application)
+    NODE_ENV=development
+    PORT=4000
 
 ## 1-Copy and fix the frontend env file
 
@@ -45,7 +52,7 @@ The project is a very simple wardrobe elements configurator with a 3d page that 
 
 ### `docker exec -it <backend-container-id> sh`
 
-### `npm run refresh-db`
+### `npm run db:reset`
 
 The app runs in the development mode.\
 Open [http://localhost:5174](http://localhost:5174) to view it in your browser.

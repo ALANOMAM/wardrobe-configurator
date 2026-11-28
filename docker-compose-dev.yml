@@ -21,7 +21,6 @@ services:
       - .env
     depends_on:
       - mysql
-    command: npm run dev
 
   frontend:
     build:
@@ -51,6 +50,8 @@ services:
     tty: true
     volumes:
       - ./backend:/app
+    env_file:
+      - .env
 
 # at the same level as "services", here i should write all my named volumes
 volumes:

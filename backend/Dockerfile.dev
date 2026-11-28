@@ -9,6 +9,4 @@ COPY . .
 
 EXPOSE 4000
 
-#when using docker compose
-CMD ["npm", "run", "dev"] 
-
+CMD ["npm", "run", "dev"]
